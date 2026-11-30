@@ -24,6 +24,10 @@
 .DS_Store
 *.pem
 
+# Keep the public project overview on GitHub; ignore private notes and playbooks.
+*.md
+!README.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*
