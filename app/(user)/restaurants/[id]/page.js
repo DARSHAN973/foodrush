@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { getRestaurants, getRestaurant } from "@/lib/restaurants";
+import { getRestaurant } from "@/lib/restaurants";
 import { getRestaurantReviews, canUserReviewRestaurant } from "@/lib/reviews";
 import MenuClient from "@/components/MenuClient";
 import ReviewForm from "@/components/ReviewForm";
@@ -12,14 +12,12 @@ import ReviewList from "@/components/ReviewList";
 // generateStaticParams — tells Next.js which dynamic routes to pre-build
 // at build time. This is SSG for known restaurant detail pages.
 export async function generateStaticParams() {
-  const restaurants = await getRestaurants();
-
-  // Each returned id becomes one pre-built route, like /restaurants/1.
-  return restaurants.slice(0, 10).map((restaurant) => ({
-    // Dynamic route params must be strings.
-    id: String(restaurant.id),
-  }));
+  // Restaurant data lives in the production database, which may not be
+  // reachable during Vercel builds. Render these dynamic pages on demand.
+  return [];
 }
+
+export const dynamicParams = true;
 
 // generateMetadata — builds page-specific SEO data on the server.
 // Dynamic routes can use params so each restaurant gets its own title/description.
